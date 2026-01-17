@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plant Bingo Caller</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #eafaf1;
+    color: #2a5d34;
+    flex-direction: column;
+    text-align: center;
+  }
+  #plant {
+    font-size: 4vw;
+    font-weight: bold;
+    margin: 20px;
+    padding: 40px;
+    border: 5px solid #2a5d34;
+    border-radius: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+    max-width: 90%;
+  }
+  #nextBtn {
+    font-size: 2vw;
+    padding: 10px 30px;
+    cursor: pointer;
+    background-color: #2a5d34;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    margin-top: 20px;
+  }
+  #nextBtn:hover {
+    background-color: #1f4226;
+  }
+</style>
+</head>
+<body>
+
+<div id="plant">Click "Next Plant" or press SPACEBAR</div>
+<button id="nextBtn">Next Plant</button>
+
+<script>
+const plants = [
+  "Monstera","Prayer Plant","Agave","Snake Plant","Fiddle Leaf Fig",
+  "Aloe","Orchid","Philodendron","Pothos","Alocasia","Rubber Plant",
+  "Peace Lily","Air Plants","Cactus","Succulents","Primrose",
+  "African Violet","Anthurium","Peperomia","Rabbit Foot Fern","Dracaena",
+  "ZZ Plant","Cast Iron Plant","Pitcher Plant","Helleborus","Hoya",
+  "Parlor Palm","Shingle Plant","Crown of Thorns","Staghorn Fern","Syngonium",
+  "Norfolk Island Pine","Kalanchoe","Lipstick Plant","Cyclamen","Bamboo",
+  "Jade","Orchid Cactus","Begonia","Money Tree","Rose","Petunia","Geranium",
+  "Poppy","Phlox","Rhododendron","Azalea","Marigold","Pansy","Zinnia",
+  "Dahlia","Sunflower","Ivy","Cordyline","Bromeliad","Christmas Cactus",
+  "Pilea","Dragon Tail","Ponytail Palm","Croton","Stromanthe","String of Hearts",
+  "String of Dolphins","String of Pearls","Daisy","Lantana","Nasturtium",
+  "Celosia","Salvia","Impatiens","Snapdragon","Chrysanthemum","Venus Fly Trap",
+  "Peony","Viola"
+];
+
+let remaining = [...plants];
+
+function nextPlant() {
+    if (remaining.length === 0) {
+        document.getElementById("plant").textContent = "🎉 All plants called! 🎉";
+        return;
+    }
+    const index = Math.floor(Math.random() * remaining.length);
+    const plant = remaining.splice(index, 1)[0];
+    const plantDiv = document.getElementById("plant");
+    plantDiv.textContent = plant;
+    plantDiv.style.transform = "scale(1.2)";
+    setTimeout(() => { plantDiv.style.transform = "scale(1)"; }, 200);
+}
+
+document.getElementById("nextBtn").addEventListener("click", nextPlant);
+document.body.addEventListener("keydown", (e) => {
+    if (e.code === "Space") {
+        nextPlant();
+        e.preventDefault();
+    }
+});
+</script>
+
+</body>
+</html>
